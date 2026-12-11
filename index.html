@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabah Piyasa Gazetesi</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piyasa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2e9d4">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;background:#e6dcc3;color:#261e18;font-family:Georgia,"Times New Roman",serif}
+  .bar{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;background:#f2e9d4;border-bottom:2px solid #261e18}
+  .bar a{flex:1;max-width:160px;text-align:center;padding:9px 4px;border:1.5px solid #261e18;color:#261e18;text-decoration:none;font-weight:bold;font-size:15px;background:#eadfc6}
+  .bar a.on{background:#261e18;color:#f2e9d4}
+  main{max-width:820px;margin:0 auto;padding:10px 8px 40px}
+  section{scroll-margin-top:70px;margin-bottom:14px}
+  section img{display:block;width:100%;height:auto;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .ipucu{text-align:center;font-style:italic;font-size:14px;color:#5c4e40;margin:4px 0 10px}
+  #tam{display:none;position:fixed;inset:0;z-index:20;background:#1b1612;overflow:auto;-webkit-overflow-scrolling:touch}
+  #tam img{display:block;width:100%;height:auto}
+  #kapat{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:21;display:none;padding:8px 14px;border:0;border-radius:20px;background:#f2e9d4;color:#261e18;font:bold 16px Georgia,serif}
+</style>
+</head>
+<body>
+<nav class="bar">
+  <a href="#s1" class="on">Altın & Kripto</a>
+  <a href="#s2">ABD & Dünya</a>
+  <a href="#s3">Türkiye & Faiz</a>
+</nav>
+<main>
+  <p class="ipucu">Sayfaya dokun, tam ekran aç; iki parmakla büyüt.</p>
+  <section id="s1"><img src="sayfa-1.jpg" alt="Sayfa 1: Altın ve Kripto"></section>
+  <section id="s2"><img src="sayfa-2.jpg" alt="Sayfa 2: ABD Borsası ve Dünya" loading="lazy"></section>
+  <section id="s3"><img src="sayfa-3.jpg" alt="Sayfa 3: Türkiye ve Faizler" loading="lazy"></section>
+</main>
+<div id="tam"><img alt=""></div>
+<button id="kapat">Kapat ✕</button>
+<script>
+  const v = Date.now().toString().slice(0, -5); // önbellek kırıcı: her ~2 dakikada değişir
+  document.querySelectorAll('section img').forEach(i => i.src = i.getAttribute('src') + '?v=' + v);
+  const tam = document.getElementById('tam'), kapat = document.getElementById('kapat');
+  document.querySelectorAll('section img').forEach(i => i.addEventListener('click', () => {
+    tam.querySelector('img').src = i.src; tam.style.display = 'block'; kapat.style.display = 'block'; tam.scrollTop = 0;
+  }));
+  kapat.addEventListener('click', () => { tam.style.display = 'none'; kapat.style.display = 'none'; });
+  const links = [...document.querySelectorAll('.bar a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

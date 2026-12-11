@@ -1,0 +1,62 @@
+"""Widget görselleri: veri.json -> ozet-buyuk.png (büyük widget) ve ozet-orta.png (orta widget).
+Kullanım: python3 -I widget.py veri.json cikti_klasoru
+"""
+import json, sys, os, random
+from PIL import Image, ImageDraw, ImageFont
+
+D = json.load(open(sys.argv[1], encoding="utf-8")); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+LIB = "/usr/share/fonts/truetype/liberation/LiberationSerif-"
+def F(k, s): return ImageFont.truetype(LIB + {"r":"Regular","b":"Bold","i":"Italic"}[k] + ".ttf", s)
+PAPER=(242,233,212); INK=(38,30,24); SOFT=(92,78,64); RED=(158,44,38); GREEN=(46,98,52); BOX=(234,223,198)
+def fmt(v, dec):
+    return f"{v:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+# varlıkları sırayla topla
+V = {}
+for p in D["sayfalar"]:
+    for b in p["bloklar"]:
+        if b["tur"] == "varlik_buyuk": V[b["ad"]] = b
+        elif b["tur"] == "varlik_cift": V[b["sol"]["ad"]] = b["sol"]; V[b["sag"]["ad"]] = b["sag"]
+
+def kutu(d, x, y, w, h, ad, k):
+    s = k["seri"]; son, onc = s[-1], s[-2]; deg = (son/onc - 1)*100
+    renk = GREEN if deg >= 0 else RED
+    d.rectangle([x, y, x+w, y+h], fill=BOX, outline=INK, width=3)
+    d.text((x+24, y+20), ad, font=F("b", 38), fill=SOFT)
+    deger = k.get("on_ek", "") + fmt(son, k.get("ondalik", 2))
+    d.text((x+24, y+70), deger, font=F("b", 66), fill=INK)
+    ok = "▲" if deg >= 0 else "▼"
+    d.text((x+24, y+150), f"{ok} %{fmt(abs(deg),2)} günlük", font=F("b", 34), fill=renk)
+    # mini grafik
+    gx0, gx1, gy0, gy1 = x+24, x+w-24, y+200, y+h-22
+    lo, hi = min(s), max(s); rng = (hi-lo) or 1
+    pts = [(gx0 + i*(gx1-gx0)/(len(s)-1), gy1 - (v-lo)/rng*(gy1-gy0)) for i, v in enumerate(s)]
+    d.polygon(pts + [(gx1, gy1), (gx0, gy1)], fill=(222,208,180))
+    d.line(pts, fill=INK, width=4, joint="curve")
+    ex, ey = pts[-1]; d.ellipse([ex-8, ey-8, ex+8, ey+8], fill=renk, outline=INK, width=2)
+
+def kagit(img):
+    px = img.load(); random.seed(7)
+    for _ in range(img.size[0]*img.size[1]//18):
+        x = random.randrange(img.size[0]); y = random.randrange(img.size[1]); r, g, b = px[x, y]
+        n = random.randint(-10, 6); px[x, y] = (max(0,r+n), max(0,g+n), max(0,b+n))
+    return img
+
+def baslik(d, W, tarih):
+    d.text((W//2, 22), D["gazete_adi"], font=F("b", 60), fill=INK, anchor="ma")
+    d.line([30, 98, W-30, 98], fill=INK, width=4); d.line([30, 106, W-30, 106], fill=INK, width=2)
+    d.text((W//2, 116), tarih, font=F("i", 32), fill=SOFT, anchor="ma")
+
+def yap(isim, adlar, sutun, H):
+    W = 1200; img = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(img)
+    baslik(d, W, D["tarih"])
+    top = 168; gap = 24; satir = (len(adlar) + sutun - 1)//sutun
+    bw = (W - 60 - gap*(sutun-1))//sutun; bh = (H - top - 30 - gap*(satir-1))//satir
+    for i, a in enumerate(adlar):
+        r, c = divmod(i, sutun)
+        kutu(d, 30 + c*(bw+gap), top + r*(bh+gap), bw, bh, a, V[a])
+    kagit(img).save(os.path.join(OUT, isim), optimize=True)
+
+yap("ozet-orta.png", ["GRAM ALTIN", "BITCOIN", "S&P 500", "BIST 100"], 2, 760)
+yap("ozet-buyuk.png", ["GRAM ALTIN", "BITCOIN", "S&P 500", "NASDAQ", "BIST 100", "DOLAR / TL"], 2, 1300)
+print("ok")
