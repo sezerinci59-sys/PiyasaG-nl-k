@@ -64,13 +64,38 @@ print("ok")
 # --- widget.json: Scriptable widget'ı bu veriyle kendi çizer ---
 GUZEL = {"GRAM ALTIN": "Gram Altın", "BITCOIN": "Bitcoin", "ETHEREUM": "Ethereum", "S&P 500": "S&P 500",
          "NASDAQ": "Nasdaq", "DOW JONES": "Dow Jones", "BIST 100": "BIST 100", "DOLAR / TL": "Dolar", "EURO / TL": "Euro"}
-SIRA = ["GRAM ALTIN", "BITCOIN", "S&P 500", "BIST 100", "DOLAR / TL", "ETHEREUM", "NASDAQ", "EURO / TL"]
+SIRA = ["GRAM ALTIN", "BITCOIN", "ETHEREUM", "BIST 100", "DOLAR / TL", "S&P 500", "NASDAQ", "EURO / TL"]
+AYLAR = {"Oca": 1, "Şub": 2, "Mar": 3, "Nis": 4, "May": 5, "Haz": 6, "Tem": 7, "Ağu": 8, "Eyl": 9, "Eki": 10, "Kas": 11, "Ara": 12}
+import datetime as _dt, re as _re
+_yil = int(_re.search(r"(20\d\d)", D["tarih"]).group(1))
+
+def tarihler(etiketler):
+    """'11 Kas' gibi etiketleri tarihe çevirir; yıl dönümünü geriye doğru hesaplar."""
+    out, yil, onceki_ay = [], _yil, None
+    for e in reversed(etiketler):
+        g, a = e.split()[:2]; ay = AYLAR.get(a[:3])
+        if ay is None: return None
+        if onceki_ay is not None and ay > onceki_ay: yil -= 1
+        onceki_ay = ay; out.append(_dt.date(yil, ay, int(g)))
+    return list(reversed(out))
+
+def degisim(s, t, gun):
+    """Son değerin 'gun' gün önceki (ya da ondan hemen önceki) değere göre % değişimi."""
+    if t is None or len(t) != len(s):
+        i = max(0, len(s) - 1 - {1: 1, 7: 5, 30: 21}[gun])
+    else:
+        hedef = t[-1] - _dt.timedelta(days=gun); i = 0
+        for j, d in enumerate(t):
+            if d <= hedef: i = j
+    return round((s[-1]/s[i] - 1)*100, 2)
+
 liste = []
 for a in SIRA:
     if a not in V: continue
-    k = V[a]; s = k["seri"]
+    k = V[a]; s = k["seri"]; t = tarihler(k.get("etiketler", []))
     liste.append({"ad": GUZEL.get(a, a), "deger": k.get("on_ek", "") + fmt(s[-1], k.get("ondalik", 2)),
-                  "degisim": round((s[-1]/s[-2] - 1)*100, 2), "seri": s[-22:]})
+                  "degisim": round((s[-1]/s[-2] - 1)*100, 2), "gunluk": round((s[-1]/s[-2] - 1)*100, 2),
+                  "haftalik": degisim(s, t, 7), "aylik": degisim(s, t, 30), "seri": s[-31:]})
 json.dump({"tarih": D["tarih"], "varliklar": liste}, open(os.path.join(OUT, "widget.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("widget.json ok")
 
