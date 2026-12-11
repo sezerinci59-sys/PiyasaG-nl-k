@@ -60,3 +60,16 @@ def yap(isim, adlar, sutun, H):
 yap("ozet-orta.png", ["GRAM ALTIN", "BITCOIN", "S&P 500", "BIST 100"], 2, 760)
 yap("ozet-buyuk.png", ["GRAM ALTIN", "BITCOIN", "S&P 500", "NASDAQ", "BIST 100", "DOLAR / TL"], 2, 1300)
 print("ok")
+
+# --- widget.json: Scriptable widget'ı bu veriyle kendi çizer ---
+GUZEL = {"GRAM ALTIN": "Gram Altın", "BITCOIN": "Bitcoin", "ETHEREUM": "Ethereum", "S&P 500": "S&P 500",
+         "NASDAQ": "Nasdaq", "DOW JONES": "Dow Jones", "BIST 100": "BIST 100", "DOLAR / TL": "Dolar", "EURO / TL": "Euro"}
+SIRA = ["GRAM ALTIN", "BITCOIN", "S&P 500", "BIST 100", "DOLAR / TL", "ETHEREUM", "NASDAQ", "EURO / TL"]
+liste = []
+for a in SIRA:
+    if a not in V: continue
+    k = V[a]; s = k["seri"]
+    liste.append({"ad": GUZEL.get(a, a), "deger": k.get("on_ek", "") + fmt(s[-1], k.get("ondalik", 2)),
+                  "degisim": round((s[-1]/s[-2] - 1)*100, 2), "seri": s[-22:]})
+json.dump({"tarih": D["tarih"], "varliklar": liste}, open(os.path.join(OUT, "widget.json"), "w", encoding="utf-8"), ensure_ascii=False)
+print("widget.json ok")
