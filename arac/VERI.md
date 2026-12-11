@@ -9,6 +9,7 @@ Her gün bir önceki günün dosyasını kopyalayıp yalnızca şunları değiş
   - `etiketler`: aynı şekilde sona "11 Ara" gibi yeni etiketi ekle, baştakini sil.
   - Değerler sayı olarak yazılır, nokta ondalıkla: 6067.04 (6.067,04 değil).
   - O varlık için yeni kapanış yoksa (ör. hafta sonu borsa) seriyi DEĞİŞTİRME.
+  - Eklemeden önce `etiketler`in son elemanına bak: o gün zaten varsa tekrar ekleme (ör. pazartesi, cumanın kapanışı cumartesi eklenmiştir).
   - Kripto (BITCOIN, ETHEREUM) her gün güncellenir, hafta sonu dahil.
 - `not` blokları: her biri o varlıkla ilgili tek-iki cümlelik güncel gelişme.
 - `haber` blokları: `maddeler` 3 güncel haber cümlesi; `takvim` bu haftanın [["15 Ara","..."], ...] olayları (geçmiş günleri çıkar).
