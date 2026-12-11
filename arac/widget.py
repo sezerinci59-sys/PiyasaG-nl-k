@@ -73,3 +73,18 @@ for a in SIRA:
                   "degisim": round((s[-1]/s[-2] - 1)*100, 2), "seri": s[-22:]})
 json.dump({"tarih": D["tarih"], "varliklar": liste}, open(os.path.join(OUT, "widget.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("widget.json ok")
+
+# --- manşetler: haber bloklarındaki "kisa" listesi (yoksa maddelerin ilk 60 harfi) ---
+tr_m, dn_m = [], []
+for p in D["sayfalar"]:
+    for b in p["bloklar"]:
+        if b["tur"] != "haber": continue
+        kisa = b.get("kisa") or [m if len(m) <= 60 else m[:57].rsplit(" ", 1)[0] + "…" for m in b["maddeler"]]
+        (dn_m if "Dünya" in b["baslik"] else tr_m).extend(kisa)
+mansetler = []
+for i in range(max(len(tr_m), len(dn_m))):
+    if i < len(tr_m): mansetler.append({"etiket": "TR", "metin": tr_m[i]})
+    if i < len(dn_m): mansetler.append({"etiket": "DÜNYA", "metin": dn_m[i]})
+wj = os.path.join(OUT, "widget.json"); j = json.load(open(wj, encoding="utf-8")); j["mansetler"] = mansetler
+json.dump(j, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
+print("manşetler ok", len(mansetler))
