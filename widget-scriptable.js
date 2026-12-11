@@ -69,7 +69,9 @@ function kutu(st, k, en, grafikBoy, tamDegisim, degerPunto) {
   const c = st.addStack(); c.layoutVertically(); c.size = new Size(en, 0);
   yazi(c, k.ad.toLocaleUpperCase("tr-TR"), mono(9), R.soluk);
   c.addSpacer(1);
-  yazi(c, k.deger, monoB(degerPunto), R.beyaz);
+  const dg = c.addStack(); dg.layoutHorizontally(); dg.bottomAlignContent();
+  yazi(dg, k.deger, monoB(degerPunto), R.beyaz);
+  if (k.birim) { dg.addSpacer(3); yazi(dg, k.birim, mono(Math.round(degerPunto * 0.62)), R.soluk); }
   c.addSpacer(3);
   const ay = typeof k.aylik === "number" ? k.aylik : gunluk(k);
   if (k.seri && k.seri.length > 1) {

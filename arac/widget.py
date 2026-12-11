@@ -89,13 +89,17 @@ def degisim(s, t, gun):
             if d <= hedef: i = j
     return round((s[-1]/s[i] - 1)*100, 2)
 
+# Değerin yanına yazılan birim ($ olanlarda işaret zaten değerin başında)
+BIRIM = {"GRAM ALTIN": "TL", "BIST 100": "puan", "DOLAR / TL": "TL", "EURO / TL": "TL",
+         "S&P 500": "puan", "NASDAQ": "puan", "DOW JONES": "puan"}
 liste = []
 for a in SIRA:
     if a not in V: continue
     k = V[a]; s = k["seri"]; t = tarihler(k.get("etiketler", []))
     liste.append({"ad": GUZEL.get(a, a), "deger": k.get("on_ek", "") + fmt(s[-1], k.get("ondalik", 2)),
                   "degisim": round((s[-1]/s[-2] - 1)*100, 2), "gunluk": round((s[-1]/s[-2] - 1)*100, 2),
-                  "haftalik": degisim(s, t, 7), "aylik": degisim(s, t, 30), "seri": s[-31:]})
+                  "haftalik": degisim(s, t, 7), "aylik": degisim(s, t, 30), "seri": s[-31:],
+                  "birim": BIRIM.get(a, "")})
 json.dump({"tarih": D["tarih"], "varliklar": liste}, open(os.path.join(OUT, "widget.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("widget.json ok")
 
