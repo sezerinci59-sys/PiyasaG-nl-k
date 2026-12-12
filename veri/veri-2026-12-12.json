@@ -101,7 +101,7 @@
       50281,
       46923,
       46180,
-      47859
+      47770
      ],
      "etiketler": [
       "13 Kas",
@@ -138,7 +138,7 @@
     },
     {
      "tur": "not",
-     "metin": "Bitcoin 12 Aralık'ta 47,9 bin dolar civarında; bir ayda yaklaşık üçte bir değer kaybetti."
+     "metin": "Bitcoin 12 Aralık'ta 47,8 bin dolar civarında; bir ayda yaklaşık üçte bir değer kaybetti."
     },
     {
      "tur": "varlik_buyuk",
@@ -175,7 +175,7 @@
       1510,
       1448,
       1427.03,
-      1470
+      1467
      ],
      "etiketler": [
       "13 Kas",
@@ -212,7 +212,7 @@
     },
     {
      "tur": "not",
-     "metin": "ETH 12 Aralık'ta 1.470 dolar civarında; bir ay önce 1.900 doların üzerindeydi."
+     "metin": "ETH 12 Aralık'ta 1.467 dolar civarında (24 saatte yaklaşık %1 artış); bir ay önce 1.900 doların üzerindeydi."
     }
    ]
   },
