@@ -35,7 +35,7 @@
       6174.98,
       6321.69,
       6067.04,
-      6076.9
+      6125.0
      ],
      "etiketler": [
       "12 Kas",
@@ -64,7 +64,7 @@
     },
     {
      "tur": "not",
-     "metin": "Gram altın 11 Aralık'ı %0,16 artışla 6.077 TL'den kapattı; Fed kararı sonrası düşüş durdu. Bir ay önce 6.260 TL civarındaydı."
+     "metin": "Gram altın 11 Aralık'ı %0,96 artışla 6.125 TL'den kapattı; önceki günkü sert düşüşün ardından toparlandı. Bir ay önce 6.260 TL civarındaydı."
     },
     {
      "tur": "varlik_buyuk",
@@ -101,7 +101,7 @@
       50281,
       46923,
       46180,
-      47565
+      47859
      ],
      "etiketler": [
       "13 Kas",
@@ -138,7 +138,7 @@
     },
     {
      "tur": "not",
-     "metin": "Bitcoin 12 Aralık sabahı 47,5 bin dolar civarında; bir ayda yaklaşık üçte bir değer kaybetti."
+     "metin": "Bitcoin 12 Aralık'ta 47,9 bin dolar civarında; bir ayda yaklaşık üçte bir değer kaybetti."
     },
     {
      "tur": "varlik_buyuk",
@@ -175,7 +175,7 @@
       1510,
       1448,
       1427.03,
-      1458.15
+      1470
      ],
      "etiketler": [
       "13 Kas",
@@ -212,7 +212,7 @@
     },
     {
      "tur": "not",
-     "metin": "ETH 12 Aralık sabahı 1.458 dolar; bir ay önce 1.900 doların üzerindeydi."
+     "metin": "ETH 12 Aralık'ta 1.470 dolar civarında; bir ay önce 1.900 doların üzerindeydi."
     }
    ]
   },
@@ -384,7 +384,7 @@
      "baslik": "Dünyadan Haberler",
      "maddeler": [
       "ABD borsaları 11 Aralık'ta bir önceki günün sert satışından sonra kısmen toparlandı; Nasdaq %1,1 yükseldi.",
-      "Petrol fiyatlarındaki düşüş ve yapay zekâ veri merkezi hisselerindeki sakinleşme piyasaya destek oldu.",
+      "Brent petrol yaklaşık %6 düşerek dört ayın en düşük seviyesine indi; yapay zekâ veri merkezi hisselerindeki sakinleşme de piyasaya destek oldu.",
       "Fed faizi 0,25 puan artırarak %4,00–4,25 aralığına çıkardı ve 2027'de en az iki artış daha sinyali verdi (9 Aralık)."
      ],
      "takvim_baslik": "Haftanın Takvimi",
@@ -500,7 +500,7 @@
        51.0434,
        51.0523,
        51.0972,
-       51.21
+       51.2017
       ],
       "etiketler": [
        "12 Kas",
@@ -553,7 +553,7 @@
        55.5136,
        55.6467,
        55.0887,
-       55.31
+       55.2543
       ],
       "etiketler": [
        "12 Kas",
@@ -583,14 +583,14 @@
     },
     {
      "tur": "not",
-     "metin": "BIST 100 11 Aralık'ta %0,59 düşüşle 10.776 puandan kapandı. Dolar 51,21 TL, euro 55,31 TL."
+     "metin": "BIST 100 11 Aralık'ta %0,59 düşüşle 10.776 puandan kapandı. Dolar 51,20 TL, euro 55,25 TL."
     },
     {
      "tur": "haber",
      "baslik": "Türkiye Gündemi",
      "maddeler": [
       "TÜRK-İŞ 2027 asgari ücret talebini açıkladı; Tespit Komisyonu 15 Aralık'ta ikinci kez toplanıyor.",
-      "BIST 100 haftanın son işlem gününü %0,59 düşüşle 10.776 puandan kapattı.",
+      "BIST 100 haftanın son işlem gününü %0,59 düşüşle 10.776 puandan kapattı; petrol düşüşüyle THY ve Pegasus %6'dan fazla yükseldi.",
       "TCMB, yılın son toplantısında politika faizini beklendiği gibi %36'da sabit tuttu (10 Aralık)."
      ],
      "takvim_baslik": "Haftanın Takvimi",
